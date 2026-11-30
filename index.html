@@ -6,6 +6,14 @@
   <meta name="theme-color" content="#4338ca">
   <title>Marrua MWM 2.8 4.07</title>
 
+  <!-- aplica o tema salvo antes de desenhar a página (evita piscar) -->
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('tema') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) {}
+  </script>
+
   <!-- Ícones Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -332,6 +340,10 @@
           </li>
 
         </ul>
+
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Mudar para o tema escuro">
+          <i class="fa-solid fa-moon"></i><span class="theme-label">Modo escuro</span>
+        </button>
       </div>
     </header>
 
@@ -439,6 +451,7 @@
 
   <!-- JAVASCRIPT -->
   <script src="menu.js" defer></script>
+  <script src="tema.js" defer></script>
 
 </body>
 </html>
