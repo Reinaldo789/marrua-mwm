@@ -8,15 +8,7 @@
   <ul>
     <li><a href="#" data-goto="localizacao">Localização</a></li>
     <li><a href="#" data-goto="funcionamento">Funcionamento</a></li>
-    
     <li><a href="#" data-goto="parte-eletrica">Parte elétrica e testes</a></li>
-     <!-- <ul>
-        <li><a href="#" data-goto="teste-alimentacao">Pino 1: Alimentação (5V)</a></li>
-        <li><a href="#" data-goto="teste-sinal">Pino 2: Sinal de Retorno</a></li>
-       <li><a href="#" data-goto="teste-terra">Pino 3: Aterramento</a></li>
-      </ul> 
-    </li> -->
-    
     <li><a href="#" data-goto="problemas-comuns">Sintomas, Causas e Soluções</a></li>
     <li><a href="#" data-goto="codigos-de-falha">Códigos de falha</a></li>
   </ul>
@@ -35,28 +27,35 @@
   <figcaption><i class="fa-solid fa-magnifying-glass-plus"></i> Clique na imagem para ampliar</figcaption>
 </figure>
 
-<h2 id="funcionamento">Funcionamento do Sensor de Fase (CMP)</h2>
+<h2 id="funcionamento">Funcionamento (Comando de 1 Dente)</h2>
 <p>O sensor de fase (CMP) do motor MWM 2.8 Eletrônico utiliza a tecnologia de <b>Efeito Hall</b> e opera como um sensor digital ativo com alimentação estabilizada em <b>5,0 Volts</b>.</p>
 <p>Quando o ressalto do comando de válvulas passa pelo sensor, o sinal de saída cai para o nível baixo (~0V) e retorna ao nível alto (~5V) no restante da volta (ou apresenta a lógica inversa conforme a configuração de saída do sensor).</p>
+
 <ul>
-  <li><b>Passagem do ressalto:</b> a saída chaveia para nível baixo (~0V), gerando um pulso descendente a cada volta do comando.</li>
+  <li><b>Passagem do ressalto:</b> a saída chaveia para nível baixo (~0V), gerando um pulso descendente a cada volta do comando;</li>
   <li><b>Restante da volta:</b> o sinal permanece em nível alto (~5V), de modo que a tensão média medida no multímetro depende da largura do pulso e da rotação do motor.</li>
 </ul>
 
 <!-- IMAGEM: Detalhe do dente único no comando -->
 <figure class="img-box-preview">
-  <img src="conteudo/imagens/sensor-cmp/02-funcionamento.jpg" alt="Detalhe do dente único no comando de válvulas" loading="lazy">
+  <img src="imagens/sistema-de-injecao/sensor-fase/GIF-sensor-fase.gif" alt="Detalhe do dente único no comando de válvulas" loading="lazy">
   <figcaption><i class="fa-solid fa-magnifying-glass-plus"></i> Clique na imagem para ampliar</figcaption>
 </figure>
 
 <h2 id="parte-eletrica">Parte Elétrica e Testes (V CC)</h2>
-<p>Para testar este componente, o multímetro deve ser configurado na escala de <b>Tensão Contínua (V CC ou VDC)</b>. O teste é realizado por trás do conector (backprobing) utilizando o polo negativo da bateria como referência de aterramento para a ponta preta.</p>
+<p>Para testar este componente, o multímetro deve ser configurado na escala de <b>Tensão Contínua (V CC ou VDC)</b>. O teste pode ser feito por trás do conector (backprobing) ou com o sensor conectado ao chicote fora do alojamento para conferir a presença de 5,00 V.</p>
+
+<!-- IMAGEM: Teste de alimentação / referência em 5,00 V -->
+<figure class="img-box-preview">
+  <img src="conteudo/imagens/sensor-cmp/03-teste-5v.jpg" alt="Multímetro em escala DCV marcando 5,00 V no teste do sensor de fase CMP" loading="lazy">
+  <figcaption><i class="fa-solid fa-magnifying-glass-plus"></i> Clique na imagem para ampliar</figcaption>
+</figure>
 
 <b>Pino 1 – Alimentação (+5,0V)</b>
-<p>Com a chave ligada ou o motor em funcionamento, este pino deve registrar uma tensão contínua constante de <b>5,0 Volts</b> (com tolerância de 4,8V a 5,2V) enviada pela ECU Bosch EDC16C8. O valor deve ser totalmente estável e linear em qualquer regime de rotação.</p>
+<p>Com a chave ligada ou o motor em funcionamento, este pino deve registrar uma tensão contínua constante de <b>5,0 Volts</b> (com tolerância de 4,8V a 5,2V) enviada pela ECU Bosch EDC16C8. O valor deve ser estável em qualquer regime de rotação.</p>
 
 <b>Pino 2 – Sinal de Retorno (Chaveamento Digital)</b>
-<p>Este pino transmite o sinal de sincronismo digital para a central. Por causa da configuração mecânica de apenas 1 dente no comando, e devido à taxa de amostragem do multímetro convencional ao calcular a média desse pulso único, <b>a tensão lida é inversamente proporcional à velocidade do motor</b>.</p>
+<p>Este pino transmite o sinal de sincronismo digital para a central. Como a tensão fica em nível alto (~5V) na maior parte do giro e cai quando o ressalto passa, a tensão média lida no multímetro varia conforme a duração dos pulsos e a velocidade do motor.</p>
 
 <div class="specs">
   <div class="spec"><b>2,0 V a 3,5 V</b><span>Fase de Arranque / Marcha Lenta (~800 RPM)</span></div>
@@ -84,9 +83,9 @@
       </filter>
     </defs>
 
-    <!-- GRÁFICO 1: MARCHA LENTA (3 pulsos largos) -->
+    <!-- GRÁFICO 1: MARCHA LENTA (3 quedas a 0V na passagem do ressalto) -->
     <text x="16" y="26" font-size="14" font-weight="bold" fill="#1e293b">MARCHA LENTA (~800 RPM)</text>
-    <text x="16" y="45" font-size="12" fill="#64748b">Dente único passa devagar. Multímetro consegue ler a média com facilidade.</text>
+    <text x="16" y="45" font-size="12" fill="#64748b">Sinal em 5V na maior parte do giro; cai a 0V quando o ressalto passa.</text>
 
     <g stroke="#f1f5f9" stroke-width="1">
       <line x1="56" y1="70" x2="735" y2="70" />
@@ -105,12 +104,12 @@
     <line x1="56" y1="145" x2="735" y2="145" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6,4" />
     <text x="745" y="149" fill="#F59E0B" font-size="12" font-weight="bold" text-anchor="start">~2.5V</text>
 
-    <polyline points="56,220 110,220 110,70 175,70 175,220 335,220 335,70 400,70 400,220 560,220 560,70 625,70 625,220 735,220" 
+    <polyline points="56,70 110,70 110,220 175,220 175,70 335,70 335,220 400,220 400,70 560,70 560,220 625,220 625,70 735,70" 
               fill="none" stroke="#8B5CF6" stroke-width="3" stroke-linejoin="round" filter="url(#shadow-cmp)"/>
 
-    <!-- GRÁFICO 2: ALTA ROTAÇÃO (5 pulsos curtos) -->
+    <!-- GRÁFICO 2: ALTA ROTAÇÃO (5 quedas rápidas a 0V) -->
     <text x="16" y="275" font-size="14" font-weight="bold" fill="#1e293b">ALTA ROTAÇÃO (~3000 RPM)</text>
-    <text x="16" y="294" font-size="12" fill="#64748b">Dente passa muito rápido. Multímetro perde o pico e lê uma média baixa.</text>
+    <text x="16" y="294" font-size="12" fill="#64748b">Quedas rápidas na passagem do ressalto alteram a tensão média lida.</text>
 
     <g stroke="#f1f5f9" stroke-width="1">
       <line x1="56" y1="320" x2="735" y2="320" />
@@ -129,15 +128,15 @@
     <line x1="56" y1="440" x2="735" y2="440" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6,4" />
     <text x="745" y="444" fill="#F59E0B" font-size="12" font-weight="bold" text-anchor="start">~0.5V</text>
 
-    <polyline points="56,470 86,470 86,320 112,320 112,470 218,470 218,320 244,320 244,470 350,470 350,320 376,320 376,470 482,470 482,320 508,320 508,470 614,470 614,320 640,320 640,470 735,470" 
+    <polyline points="56,320 86,320 86,470 112,470 112,320 218,320 218,470 244,470 244,320 350,320 350,470 376,470 376,320 482,320 482,470 508,470 508,320 614,320 614,470 640,470 640,320 735,320" 
               fill="none" stroke="#8B5CF6" stroke-width="3" stroke-linejoin="round" filter="url(#shadow-cmp)"/>
 
   </svg>
 </div>
 
 <div class="dica">
-  <strong>Por que a tensão cai?</strong>
-  <p>Em alta rotação, o pulso gerado pela passagem desse único dente fica tão rápido e curto que o multímetro não consegue processar o pico de 5V. O aparelho calcula a média ponderada do tempo e puxa a leitura física do visor para baixo, bem perto de 0V.</p>
+  <strong>Leitura no multímetro e passagem do ressalto</strong>
+  <p>Como o multímetro mede a tensão média ao longo do tempo, a leitura no visor depende da proporção entre o tempo em nível alto (~5V) e o tempo em que o sinal cai na passagem do ressalto.</p>
 </div>
 
 <div class="aviso">
