@@ -396,6 +396,15 @@ a.img-link::after { content: "\f03e"; margin-left: .35em; font-family: "Font Awe
 .codigos.enh .codigo h4::after { content: "\f078"; display: inline-block; margin-left: .5rem; color: var(--text-muted); font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: .7rem; transition: transform .25s; }
 .codigos.enh .codigo.open h4::after { transform: rotate(180deg); }
 
+/* celular: descrição e lista ocupam a largura toda, alinhadas à esquerda (embaixo do selo) */
+@media (max-width: 640px) {
+  .codigo { flex-wrap: wrap; row-gap: .5rem; }
+  .codigo > div { display: contents; }
+  .codigo h4 { flex: 1 1 0; min-width: 0; align-self: center; margin: 0; }
+  .codigo p, .codigo ul { flex: 0 0 100%; box-sizing: border-box; margin: 0; }
+  .codigo ul { padding-left: 1.2rem; }
+}
+
 /* fluxograma Sim / Não */
 .fluxo { margin: 1rem 0; }
 .passo { display: none; padding: 1.1rem 1.2rem; background: var(--surface); border: 1px solid var(--border-color); border-left: 5px solid var(--primary); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
