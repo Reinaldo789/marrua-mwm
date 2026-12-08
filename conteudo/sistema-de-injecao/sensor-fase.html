@@ -37,11 +37,10 @@
 
 <h2 id="funcionamento">Funcionamento do Sensor de Fase (CMP)</h2>
 <p>O sensor de fase (CMP) do motor MWM 2.8 Eletrônico utiliza a tecnologia de <b>Efeito Hall</b> e opera como um sensor digital ativo com alimentação estabilizada em <b>5,0 Volts</b>.</p>
-<p>A forma de onda gerada depende do formato físico do alvo no comando de válvulas e da polaridade elétrica da saída do sensor:</p>
+<p>Quando o ressalto do comando de válvulas passa pelo sensor, o sinal de saída cai para o nível baixo (~0V) e retorna ao nível alto (~5V) no restante da volta (ou apresenta a lógica inversa conforme a configuração de saída do sensor).</p>
 <ul>
-  <li><b>Alvo com ressalto/dente:</b> o sinal comuta para o nível alto (~5V) durante a passagem do dente e permanece no nível baixo (~0V) no restante da volta (ou o inverso, conforme a configuração de saída do sensor).</li>
-  <li><b>Alvo com janela/cava:</b> o sinal permanece em um estado na maior parte da volta e comuta apenas quando a janela passa pelo sensor.</li>
-  <li><b>Leitura no multímetro:</b> como o multímetro mede a tensão média ao longo do tempo, o valor indicado acompanha a proporção entre o tempo em nível alto e o tempo em nível baixo.</li>
+  <li><b>Passagem do ressalto:</b> a saída chaveia para nível baixo (~0V), gerando um pulso descendente a cada volta do comando.</li>
+  <li><b>Restante da volta:</b> o sinal permanece em nível alto (~5V), de modo que a tensão média medida no multímetro depende da largura do pulso e da rotação do motor.</li>
 </ul>
 
 <!-- IMAGEM: Detalhe do dente único no comando -->
